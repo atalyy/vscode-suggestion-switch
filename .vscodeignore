@@ -1,0 +1,7 @@
+**/*
+!out/*.js
+!icon.png
+!README*
+!LICENSE
+!package*.nls*.json
+!package.json

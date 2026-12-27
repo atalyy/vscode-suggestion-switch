@@ -1,0 +1,14 @@
+{
+  "toggle": "Önerileri Aç/Kapat",
+  "enable": "Önerileri Etkinleştir",
+  "disable": "Önerileri Devre Dışı Bırak",
+  "startExam": "Sınav Modunu Başlat",
+  "stopExam": "Sınav Modunu Durdur",
+  "restore": "Özgün Ayarları Geri Yükle",
+  "openSettings": "Ayarları Aç",
+  "statusBar": "Durum çubuğunda düğmeyi göster.",
+  "notifications": "Mod değişikliği bildirimlerini göster.",
+  "types": "F8 ile kapatılacak ayarlar. Sınav modu yedi ayarın tümünü kapatır.",
+  "languages": "Bu dil kimliklerine geçince önerileri otomatik kapat (ör. python).",
+  "language": "Bildirimlerin ve durum çubuğunun dilini seç."
+}

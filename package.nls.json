@@ -1,0 +1,14 @@
+{
+  "toggle": "Toggle Suggestions",
+  "enable": "Enable Suggestions",
+  "disable": "Disable Suggestions",
+  "startExam": "Start Exam Mode",
+  "stopExam": "Stop Exam Mode",
+  "restore": "Restore Original Settings",
+  "openSettings": "Open Settings",
+  "statusBar": "Show the switch in the status bar.",
+  "notifications": "Show mode change notifications.",
+  "types": "Settings to pause with F8. Exam Mode always pauses all seven.",
+  "languages": "Automatically pause suggestions when entering these language IDs (e.g. python).",
+  "language": "Select the language of runtime messages and the status bar."
+}

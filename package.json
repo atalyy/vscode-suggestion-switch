@@ -1,0 +1,155 @@
+{
+  "name": "vscode-suggestion-switch",
+  "displayName": "VS Code Suggestion Switch",
+  "publisher": "atalyy",
+  "author": "atalyy",
+  "version": "1.0.0",
+  "description": "Press F8 to pause automatic suggestions and parameter hints in VS Code. Press again to restore your settings.",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/atalyy/vscode-suggestion-switch.git"
+  },
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "suggestions",
+    "completion",
+    "exam",
+    "inline",
+    "toggle"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "compile": "tsc -p .",
+    "vscode:prepublish": "npm run compile",
+    "test": "node --test test/*.test.cjs",
+    "test:host": "node test/host.cjs",
+    "format": "prettier --write src/*.ts test/*.cjs"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "suggestionSwitch.toggle",
+        "category": "Suggestion Switch",
+        "title": "%toggle%"
+      },
+      {
+        "command": "suggestionSwitch.enable",
+        "category": "Suggestion Switch",
+        "title": "%enable%"
+      },
+      {
+        "command": "suggestionSwitch.disable",
+        "category": "Suggestion Switch",
+        "title": "%disable%"
+      },
+      {
+        "command": "suggestionSwitch.startExam",
+        "category": "Suggestion Switch",
+        "title": "%startExam%"
+      },
+      {
+        "command": "suggestionSwitch.stopExam",
+        "category": "Suggestion Switch",
+        "title": "%stopExam%"
+      },
+      {
+        "command": "suggestionSwitch.restore",
+        "category": "Suggestion Switch",
+        "title": "%restore%"
+      },
+      {
+        "command": "suggestionSwitch.openSettings",
+        "category": "Suggestion Switch",
+        "title": "%openSettings%"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "suggestionSwitch.toggle",
+        "key": "f8",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Suggestion Switch",
+      "properties": {
+        "suggestionSwitch.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "%statusBar%"
+        },
+        "suggestionSwitch.notifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "%notifications%"
+        },
+        "suggestionSwitch.types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "quickSuggestions",
+              "suggestOnTriggerCharacters",
+              "inlineSuggest.enabled",
+              "parameterHints.enabled",
+              "wordBasedSuggestions",
+              "snippetSuggestions",
+              "tabCompletion"
+            ]
+          },
+          "uniqueItems": true,
+          "default": [
+            "quickSuggestions",
+            "suggestOnTriggerCharacters",
+            "inlineSuggest.enabled",
+            "parameterHints.enabled",
+            "wordBasedSuggestions",
+            "snippetSuggestions",
+            "tabCompletion"
+          ],
+          "description": "%types%"
+        },
+        "suggestionSwitch.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "default": [],
+          "description": "%languages%"
+        },
+        "suggestionSwitch.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "tr"
+          ],
+          "default": "auto",
+          "description": "%language%"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.100.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "prettier": "^3.10.3",
+    "typescript": "5.9"
+  },
+  "overrides": {
+    "minimatch": "11.0.28"
+  }
+}
