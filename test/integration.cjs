@@ -7,6 +7,11 @@ exports.run = async () => {
   await v.extensions.getExtension("atalyy.vscode-suggestion-switch").activate();
   const editor = () => w.getConfiguration("editor");
   const js = () => w.getConfiguration("editor", { languageId: "javascript" });
+  const local = () =>
+    w.getConfiguration("editor", {
+      uri: w.workspaceFolders[1].uri,
+      languageId: "javascript",
+    });
   const original = { other: "on", comments: "off", strings: "on" };
   if (process.env.SWITCH_PHASE === "pause") {
     await w
@@ -15,7 +20,21 @@ exports.run = async () => {
     await editor().update("quickSuggestions", original, T.Workspace);
     await js().update("suggestOnTriggerCharacters", true, T.Global, true);
     await js().update("tabCompletion", "onlySnippets", T.Workspace, true);
+    await local().update(
+      "parameterHints.enabled",
+      true,
+      T.WorkspaceFolder,
+      true,
+    );
+    await local().update(
+      "snippetSuggestions",
+      "bottom",
+      T.WorkspaceFolder,
+      false,
+    );
     await cmd("disable");
+    assert.equal(local().get("parameterHints.enabled"), false);
+    assert.equal(local().get("snippetSuggestions"), "none");
     for (const key of keys)
       assert.deepEqual(editor().get(key), paused[key], key);
     assert.equal(js().get("tabCompletion"), "off");
@@ -25,6 +44,8 @@ exports.run = async () => {
   } else {
     assert.equal(editor().get("wordBasedSuggestions"), "off");
     await cmd("toggle");
+    assert.equal(local().get("parameterHints.enabled"), true);
+    assert.equal(local().get("snippetSuggestions"), "bottom");
     assert.deepEqual(
       editor().inspect("quickSuggestions").workspaceValue,
       original,
