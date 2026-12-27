@@ -49,7 +49,11 @@ export class Session {
     lang?: string,
   ) {
     const changes = slots
-      .map((s) => ({ ...s, before: this.db.read(s), after: paused[s.key] }))
+      .map((s) => ({
+        ...s,
+        before: structuredClone(this.db.read(s)),
+        after: paused[s.key],
+      }))
       .filter((c) => !same(c.before, c.after));
     const layer: Layer = { mode, changes, deadline, lang, pending: true };
     this.layers.push(layer);
@@ -57,7 +61,7 @@ export class Session {
       // Persist the entire undo log before the first configuration write.
       await this.save();
       for (const c of changes) {
-        if (!same(this.db.read(c), c.before)) continue;
+        if (!same(structuredClone(this.db.read(c)), c.before)) continue;
         await this.db.write(c, c.after);
       }
       layer.pending = false;
@@ -75,7 +79,8 @@ export class Session {
     const errors: unknown[] = [];
     for (const c of [...layer.changes].reverse()) {
       try {
-        if (same(this.db.read(c), c.after)) await this.db.write(c, c.before);
+        if (same(structuredClone(this.db.read(c)), c.after))
+          await this.db.write(c, c.before);
       } catch (e) {
         errors.push(e);
       }

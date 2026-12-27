@@ -11,9 +11,9 @@ function t(en: string, tr: string) {
 let active: Session | undefined;
 export async function activate(ctx: v.ExtensionContext) {
   const global = !w.workspaceFile && !w.workspaceFolders?.length;
-  const state = global ? ctx.globalState : ctx.workspaceState;
-  const { db, slots } = configuration(state, global);
-  const session = (active = new Session(db, state.get("sessions", [])));
+  const state = ctx.storageUri ?? ctx.globalStorageUri;
+  const { db, slots, load } = configuration(state, global);
+  const session = (active = new Session(db, await load()));
   const bar = ui.createStatusBarItem("switch", v.StatusBarAlignment.Right, 100);
   bar.name = "Suggestion Switch";
   bar.command = "suggestionSwitch.toggle";

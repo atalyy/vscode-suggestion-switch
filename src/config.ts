@@ -2,7 +2,19 @@ import * as v from "vscode";
 import { keys, Slot, Storage, Key } from "./session";
 
 const { workspace: w, ConfigurationTarget: T } = v;
-export function configuration(state: v.Memento, global: boolean) {
+export function configuration(directory: v.Uri, global: boolean) {
+  const journal = v.Uri.joinPath(directory, "session.json");
+  async function load() {
+    try {
+      return JSON.parse(
+        Buffer.from(await w.fs.readFile(journal)).toString("utf8"),
+      );
+    } catch (e) {
+      if (e instanceof v.FileSystemError && e.code === "FileNotFound")
+        return [];
+      throw e;
+    }
+  }
   const target = (s: Slot) =>
     global ? T.Global : s.folder ? T.WorkspaceFolder : T.Workspace;
   function scope(s: Slot) {
@@ -16,7 +28,11 @@ export function configuration(state: v.Memento, global: boolean) {
   }
   const db: Storage = {
     async save(data) {
-      await state.update("sessions", data);
+      // Wait for durable storage before editing configuration, even on immediate exit.
+      await w.fs.createDirectory(directory);
+      const temp = v.Uri.joinPath(directory, "session.tmp");
+      await w.fs.writeFile(temp, Buffer.from(JSON.stringify(data)));
+      await w.fs.rename(temp, journal, { overwrite: true });
     },
     read(s) {
       const info = scope(s).inspect(s.key);
@@ -66,5 +82,5 @@ export function configuration(state: v.Memento, global: boolean) {
     }
     return result;
   }
-  return { db, slots };
+  return { db, slots, load };
 }
